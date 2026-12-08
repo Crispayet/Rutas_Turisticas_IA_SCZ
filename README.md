@@ -1,6 +1,7 @@
 # Sistema Recomendador de Rutas Turísticas Personalizadas con IA
 **Materia:** Programación IV - Universidad NUR  
 **Ciudad:** Santa Cruz de la Sierra, Bolivia  
+link del video explicativo: https://youtu.be/T8vLVJwii2I
 
 ## Arquitectura del Sistema
 1. **Filtrado Basado en Contenido:** Vectorización `TF-IDF` sobre categorías, subcategorías y etiquetas semánticas + `Similitud del Coseno`.
