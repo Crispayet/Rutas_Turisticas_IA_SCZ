@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6dbdfd6db90f8dc99f7643fa4302d2c3 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_6dbdfd6db90f8dc99f7643fa4302d2c3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6dbdfd6db90f8dc99f7643fa4302d2c3 = L.map(
+                "map_6dbdfd6db90f8dc99f7643fa4302d2c3",
+                {
+                    center: [-17.74844, -63.16778],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2a0a180ce438e546395ec97f9ad45f24 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2a0a180ce438e546395ec97f9ad45f24.addTo(map_6dbdfd6db90f8dc99f7643fa4302d2c3);
+        
+    
+            var marker_57779e52660c585a6015a36aeff2633c = L.marker(
+                [-17.74844, -63.16778],
+                {
+}
+            ).addTo(map_6dbdfd6db90f8dc99f7643fa4302d2c3);
+        
+    
+            var icon_2ba36c879ade7ab4de3e1820d094d033 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4a7d38275a6c3e301efc9d33f848da4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e44d5499324196cb205e81b6b9c6cfea = $(`<div id="html_e44d5499324196cb205e81b6b9c6cfea" style="width: 100.0%; height: 100.0%;">Punto de Partida</div>`)[0];
+                popup_d4a7d38275a6c3e301efc9d33f848da4.setContent(html_e44d5499324196cb205e81b6b9c6cfea);
+            
+        
+
+        marker_57779e52660c585a6015a36aeff2633c.bindPopup(popup_d4a7d38275a6c3e301efc9d33f848da4)
+        ;
+
+        
+    
+    
+            marker_57779e52660c585a6015a36aeff2633c.bindTooltip(
+                `<div>
+                     Inicio de la ruta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_57779e52660c585a6015a36aeff2633c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_57779e52660c585a6015a36aeff2633c.setIcon(icon_2ba36c879ade7ab4de3e1820d094d033);
+            
+    
+            var poly_line_32999281e900da0651df370c8c8eb76c = L.polyline(
+                [[-17.748321, -63.168075], [-17.748301, -63.168066], [-17.748236, -63.16804], [-17.748145, -63.168003], [-17.747777, -63.167847], [-17.74762, -63.167784], [-17.747551, -63.167759], [-17.747479, -63.16774], [-17.74743, -63.167736], [-17.747317, -63.167742], [-17.747286, -63.167729], [-17.74703, -63.167619], [-17.746661, -63.167458], [-17.746574, -63.167696], [-17.74768, -63.168134], [-17.748124, -63.168324], [-17.748168, -63.168344], [-17.748409, -63.168433], [-17.748968, -63.168633], [-17.749073, -63.168673], [-17.749785, -63.168959], [-17.749909, -63.169039], [-17.750016, -63.169113], [-17.750114, -63.16921], [-17.750214, -63.16931], [-17.75029, -63.169404], [-17.750389, -63.169514], [-17.750421, -63.169555], [-17.750443, -63.169584], [-17.750457, -63.169602], [-17.750511, -63.169814], [-17.750535, -63.169934], [-17.750563, -63.170102], [-17.750552, -63.170314], [-17.750491, -63.170827], [-17.750474, -63.170942], [-17.750384, -63.171651], [-17.750307, -63.172252], [-17.750272, -63.172595], [-17.75018, -63.173133], [-17.750097, -63.173699], [-17.750029, -63.174169], [-17.750016, -63.174261], [-17.749972, -63.174444], [-17.749939, -63.174528], [-17.749888, -63.174642], [-17.749836, -63.174723], [-17.74978, -63.174823], [-17.749733, -63.174847], [-17.749632, -63.174927], [-17.749555, -63.175031], [-17.749499, -63.175184], [-17.749491, -63.175325], [-17.749521, -63.175463], [-17.749548, -63.175525], [-17.749599, -63.17569], [-17.74962, -63.17577], [-17.749635, -63.175833], [-17.749669, -63.176131], [-17.749669, -63.176261], [-17.749656, -63.176407], [-17.749638, -63.176603], [-17.74961, -63.176821], [-17.749603, -63.176882], [-17.749595, -63.176948], [-17.749545, -63.177326], [-17.749496, -63.177709], [-17.749485, -63.177762], [-17.74947, -63.178229], [-17.749462, -63.17835], [-17.749443, -63.178813], [-17.749468, -63.179685], [-17.749463, -63.179874], [-17.749437, -63.180039], [-17.749404, -63.180148], [-17.749372, -63.180232], [-17.74931, -63.180396], [-17.749271, -63.180456], [-17.749239, -63.180521], [-17.749217, -63.18059], [-17.749202, -63.180685], [-17.749204, -63.180782], [-17.749223, -63.180877], [-17.749258, -63.180967], [-17.749309, -63.181048], [-17.749373, -63.181118], [-17.749449, -63.181174], [-17.749528, -63.181305], [-17.749569, -63.181468], [-17.749608, -63.182061], [-17.74962, -63.182168], [-17.749656, -63.182519], [-17.749694, -63.182881], [-17.74973, -63.183151], [-17.749858, -63.184126], [-17.749944, -63.184782], [-17.749958, -63.1849], [-17.749999, -63.185131], [-17.750203, -63.186162], [-17.750222, -63.186385], [-17.750225, -63.186579], [-17.750174, -63.186653], [-17.750136, -63.186736], [-17.750071, -63.18679], [-17.750022, -63.186818], [-17.749533, -63.186975], [-17.749413, -63.187021], [-17.749059, -63.187128], [-17.749028, -63.187137], [-17.748517, -63.187282], [-17.748458, -63.187299], [-17.747617, -63.187585], [-17.747575, -63.1876], [-17.74691, -63.187793], [-17.746863, -63.187808], [-17.745395, -63.188288], [-17.745216, -63.188349], [-17.74518, -63.188395], [-17.745162, -63.188434], [-17.745158, -63.188471], [-17.745168, -63.188507], [-17.745195, -63.188528], [-17.74525, -63.188541], [-17.745634, -63.188421], [-17.745927, -63.188333], [-17.746815, -63.188057], [-17.746849, -63.188047], [-17.747592, -63.187812], [-17.747959, -63.187697], [-17.74812, -63.188294], [-17.748306, -63.188954], [-17.748475, -63.188905]],
+                {"bubblingMouseEvents": true, "color": "#047857", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#047857", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6dbdfd6db90f8dc99f7643fa4302d2c3);
+        
+    
+            poly_line_32999281e900da0651df370c8c8eb76c.bindTooltip(
+                `<div>
+                     Tramo 1: 3.65 km (~5.4 min por calle)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c2439dfc341f9726601355a035933ba7 = L.marker(
+                [-17.7485, -63.189],
+                {
+}
+            ).addTo(map_6dbdfd6db90f8dc99f7643fa4302d2c3);
+        
+    
+            var icon_316f4f55e4cd0374b961983c984f50b1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e254a2b9831dd87b897c0d5ef4be4743 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_180bd68e1b3b55b80964750c38e946ca = $(`<div id="html_180bd68e1b3b55b80964750c38e946ca" style="width: 100.0%; height: 100.0%;">         <b>1. Horneados y Cafe Tipico del Norte</b><br>         Categoria: Gastronomia<br>         Visita: 1.0 h | Traslado: 5.4 min<br>         Puntaje IA: 84.8/100         </div>`)[0];
+                popup_e254a2b9831dd87b897c0d5ef4be4743.setContent(html_180bd68e1b3b55b80964750c38e946ca);
+            
+        
+
+        marker_c2439dfc341f9726601355a035933ba7.bindPopup(popup_e254a2b9831dd87b897c0d5ef4be4743)
+        ;
+
+        
+    
+    
+            marker_c2439dfc341f9726601355a035933ba7.bindTooltip(
+                `<div>
+                     Parada 1: Horneados y Cafe Tipico del Norte
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c2439dfc341f9726601355a035933ba7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c2439dfc341f9726601355a035933ba7.setIcon(icon_316f4f55e4cd0374b961983c984f50b1);
+            
+    
+            var poly_line_f85f3541ab545c5b9cf28d6fed612153 = L.polyline(
+                [[-17.748475, -63.188905], [-17.748306, -63.188954], [-17.74812, -63.188294], [-17.747959, -63.187697], [-17.748506, -63.187529], [-17.748523, -63.187524], [-17.748988, -63.187375], [-17.749421, -63.187236], [-17.749472, -63.187184], [-17.7495, -63.187151], [-17.749512, -63.187125], [-17.749515, -63.187091], [-17.749506, -63.187062], [-17.749488, -63.187042], [-17.749461, -63.18703], [-17.749413, -63.187021], [-17.749059, -63.187128], [-17.749028, -63.187137], [-17.748517, -63.187282], [-17.748458, -63.187299], [-17.747617, -63.187585], [-17.747575, -63.1876], [-17.74691, -63.187793], [-17.746863, -63.187808], [-17.745395, -63.188288], [-17.745202, -63.187635], [-17.745143, -63.18745]],
+                {"bubblingMouseEvents": true, "color": "#047857", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#047857", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_6dbdfd6db90f8dc99f7643fa4302d2c3);
+        
+    
+            poly_line_f85f3541ab545c5b9cf28d6fed612153.bindTooltip(
+                `<div>
+                     Tramo 2: 0.92 km (~1.7 min por calle)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_be025d9e70238ab6ad1067bb89517a19 = L.marker(
+                [-17.745, -63.1875],
+                {
+}
+            ).addTo(map_6dbdfd6db90f8dc99f7643fa4302d2c3);
+        
+    
+            var icon_8dbd6fdf8c1e4affeb6fd328846d3967 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9736387e7392cd6df6fa64a3067699d9 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ecf280d317962a3f3064e6c19cf578d8 = $(`<div id="html_ecf280d317962a3f3064e6c19cf578d8" style="width: 100.0%; height: 100.0%;">         <b>2. Food Truck Park Cuarto Anillo</b><br>         Categoria: Gastronomia<br>         Visita: 1.5 h | Traslado: 1.7 min<br>         Puntaje IA: 74.3/100         </div>`)[0];
+                popup_9736387e7392cd6df6fa64a3067699d9.setContent(html_ecf280d317962a3f3064e6c19cf578d8);
+            
+        
+
+        marker_be025d9e70238ab6ad1067bb89517a19.bindPopup(popup_9736387e7392cd6df6fa64a3067699d9)
+        ;
+
+        
+    
+    
+            marker_be025d9e70238ab6ad1067bb89517a19.bindTooltip(
+                `<div>
+                     Parada 2: Food Truck Park Cuarto Anillo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_be025d9e70238ab6ad1067bb89517a19.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_be025d9e70238ab6ad1067bb89517a19.setIcon(icon_8dbd6fdf8c1e4affeb6fd328846d3967);
+            
+</script>
+</html>
