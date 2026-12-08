@@ -2,6 +2,8 @@
 
 Aplicacion web interactiva construida con **Streamlit**, **scikit-learn**, **Pandas**, **NumPy** y **Folium** para recomendar rutas turisticas personalizadas en Santa Cruz de la Sierra mediante lenguaje natural.
 
+link del video explicativo: https://youtu.be/T8vLVJwii2I
+
 ## Novedades incluidas (v6)
 - **Persistencia real del punto de partida personalizado:** la opcion `"Personalizado (elegir en mapa / coordenadas)"` se mantiene activa al hacer clic en el mapa modal o al confirmar las coordenadas, sin volver al punto predeterminado.
 - **Mapa principal estable:** `returned_objects=[]` evita recargas innecesarias al mover o hacer zoom en el mapa de la ruta.
